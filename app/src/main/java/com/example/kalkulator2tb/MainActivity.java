@@ -23,6 +23,9 @@ public class MainActivity extends AppCompatActivity {
     ArrayAdapter<Integer> arrayAdapter;
     ArrayList<Integer> listaLosowe;
 
+    Button buttonMediana, buttonDominanta, buttonSuma, buttonMax, buttonMin, buttonsrednia;
+    TextView textView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,10 +38,16 @@ public class MainActivity extends AppCompatActivity {
         buttonLosuj = findViewById(R.id.button);
         listView = findViewById(R.id.listView);
 
-        // Lista przechowująca wylosowane liczby
+        buttonMediana = findViewById(R.id.button2);
+        buttonDominanta = findViewById(R.id.button3);
+        buttonSuma = findViewById(R.id.button4);
+        buttonMax = findViewById(R.id.button5);
+        buttonMin = findViewById(R.id.button6);
+        buttonsrednia = findViewById(R.id.button7);
+        textView = findViewById(R.id.textView3);
+
         listaLosowe = new ArrayList<>();
 
-        // Adapter wyświetlający liczby w ListView
         arrayAdapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
@@ -50,41 +59,27 @@ public class MainActivity extends AppCompatActivity {
         buttonLosuj.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                try {
-                    // Pobieranie danych dopiero po kliknięciu
-                    int ile = Integer.parseInt(editText1.getText().toString());
-                    int a = Integer.parseInt(editText2.getText().toString());
-                    int b = Integer.parseInt(editText3.getText().toString());
-
-                    if (ile <= 0) {
-                        Toast.makeText(MainActivity.this,
-                                "Podaj liczbę większą od 0!",
-                                Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    if (a > b) {
-                        Toast.makeText(MainActivity.this,
-                                "Pierwsza granica musi być mniejsza od drugiej!",
-                                Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    // Usuwamy poprzednie liczby
-                    listaLosowe.clear();
-
-                    // Losowanie liczb
-                    Losowe.losuj(ile, a, b, listaLosowe);
-
-                    // Odświeżenie ListView
-                    arrayAdapter.notifyDataSetChanged();
-
-                } catch (NumberFormatException e) {
+                int ile = Integer.parseInt(editText1.getText().toString());
+                int a = Integer.parseInt(editText2.getText().toString());
+                int b = Integer.parseInt(editText3.getText().toString());
+                if (ile <= 0) {
                     Toast.makeText(MainActivity.this,
-                            "Uzupełnij wszystkie pola poprawnymi liczbami!",
+                            "Podaj liczbę większą od 0!",
                             Toast.LENGTH_SHORT).show();
+                    return;
                 }
+                if (a > b) {
+                    Toast.makeText(MainActivity.this,
+                            "Pierwsza granica musi być mniejsza od drugiej!",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                listaLosowe.clear();
+
+                Losowe.losuj(ile, a, b, listaLosowe);
+
+                arrayAdapter.notifyDataSetChanged();
             }
         });
     }

@@ -11,9 +11,7 @@ public class Losowe {
         Random random = new Random();
 
         for (int i = 0; i < ile; i++) {
-
             int liczba = random.nextInt(b - a + 1) + a;
-
             arrayList.add(liczba);
         }
     }
