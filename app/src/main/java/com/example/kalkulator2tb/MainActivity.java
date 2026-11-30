@@ -1,49 +1,91 @@
+
 package com.example.kalkulator2tb;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
+
     EditText editText1, editText2, editText3;
-    Button buttonLosuj, buttonMediana, buttonDominanta, buttonSuma, buttonMax, buttonMin, buttonsrednia;
+    Button buttonLosuj;
     ListView listView;
-    ArrayAdapter<Losowe> arrayAdapter;
-    TextView textView;
-    ArrayList<Integer> arrayList;
+
+    ArrayAdapter<Integer> arrayAdapter;
+    ArrayList<Integer> listaLosowe;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
         editText1 = findViewById(R.id.editTextText);
         editText2 = findViewById(R.id.editTextText2);
         editText3 = findViewById(R.id.editTextText3);
+
         buttonLosuj = findViewById(R.id.button);
-        buttonMediana = findViewById(R.id.button2);
-        buttonDominanta = findViewById(R.id.button3);
-        buttonSuma = findViewById(R.id.button4);
-        buttonMax = findViewById(R.id.button5);
-        buttonMin = findViewById(R.id.button6);
-        buttonsrednia = findViewById(R.id.button7);
         listView = findViewById(R.id.listView);
-        textView = findViewById(R.id.textView3);
+
+        // Lista przechowująca wylosowane liczby
+        listaLosowe = new ArrayList<>();
+
+        // Adapter wyświetlający liczby w ListView
         arrayAdapter = new ArrayAdapter<>(
-                MainActivity.this,
+                this,
                 android.R.layout.simple_list_item_1,
-                listView
+                listaLosowe
         );
+
         listView.setAdapter(arrayAdapter);
+
+        buttonLosuj.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                try {
+                    // Pobieranie danych dopiero po kliknięciu
+                    int ile = Integer.parseInt(editText1.getText().toString());
+                    int a = Integer.parseInt(editText2.getText().toString());
+                    int b = Integer.parseInt(editText3.getText().toString());
+
+                    if (ile <= 0) {
+                        Toast.makeText(MainActivity.this,
+                                "Podaj liczbę większą od 0!",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    if (a > b) {
+                        Toast.makeText(MainActivity.this,
+                                "Pierwsza granica musi być mniejsza od drugiej!",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    // Usuwamy poprzednie liczby
+                    listaLosowe.clear();
+
+                    // Losowanie liczb
+                    Losowe.losuj(ile, a, b, listaLosowe);
+
+                    // Odświeżenie ListView
+                    arrayAdapter.notifyDataSetChanged();
+
+                } catch (NumberFormatException e) {
+                    Toast.makeText(MainActivity.this,
+                            "Uzupełnij wszystkie pola poprawnymi liczbami!",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 }
