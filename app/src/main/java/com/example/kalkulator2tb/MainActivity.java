@@ -54,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
                 listaLosowe
         );
 
+
         listView.setAdapter(arrayAdapter);
 
         buttonLosuj.setOnClickListener(new View.OnClickListener() {
@@ -82,5 +83,26 @@ public class MainActivity extends AppCompatActivity {
                 arrayAdapter.notifyDataSetChanged();
             }
         });
+
+        buttonMediana.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                        if (listaLosowe.size()%2==0){
+                            int srodekL, srodekP;
+                            srodekL = listaLosowe.get(listaLosowe.size()/2-1);
+                            srodekP = listaLosowe.get(listaLosowe.size()/2);
+                            double mediana = (srodekL+srodekP)/2;
+                            textView.setText("srodekL: "+srodekL + ", srodekP: "+srodekP+", mediana: "+ mediana);
+                        }else{
+                            int srodek;
+                            srodek = listaLosowe.get(listaLosowe.size()/2);
+                            double mediana = (srodek);
+                            textView.setText("Mediana: "+ mediana);
+                        }
+                    }
+                }
+        );
     }
 }

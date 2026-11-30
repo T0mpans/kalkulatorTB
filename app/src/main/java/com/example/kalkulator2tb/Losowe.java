@@ -14,5 +14,6 @@ public class Losowe {
             int liczba = random.nextInt(b - a + 1) + a;
             arrayList.add(liczba);
         }
+        arrayList.sort(null);
     }
 }
